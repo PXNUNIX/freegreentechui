@@ -1,10 +1,10 @@
-# LPH EDITION — кастомный HUD, спидометры и темы интерфейса для GreenTech
+# LPH EDITION (freegreentechui) - кастомный HUD, спидометры и темы интерфейса для GreenTech
 
 Патч для CEF-интерфейса GreenTech (папка `C:\Games\GreenTech\resources\game\greentech\cef\assets\ui\`).
 Заменяет в `App.js` компонент спидометра (`KG`) и панель показателей (`v8`), дописывает стили в `App.css`
-и добавляет три строки в игровые настройки (пауза → Настройки → Интерфейс).
+и добавляет три строки в игровые настройки (пауза → Настройки → Интерфейс). По моему мнению самые юзабельные - минимализм и win95, остальные каловый вайбкод. Но на вкус и цвет
 
-## Скачать и установить (для друзей)
+## Скачать и установить 
 
 1. Открой раздел **Releases** — [github.com/PXNUNIX/freegreentechui/releases/latest](https://github.com/PXNUNIX/freegreentechui/releases/latest) — и скачай последний архив **`LPH-Edition-vX.Y.Z.zip`**.
 2. Распакуй архив в любую папку и запусти **`install.cmd`** (игру и лаунчер предварительно закрой).
@@ -187,11 +187,9 @@
 
 ---
 
-# Про паблик «Лесопромхоз»
+# Про паблик «Леспромхоз»
 
-Приватное сообщество **«Переваловский ЛесПромХоз#3»** (151 подписчик), по описанию — «шизофренические мысли одного недалёкого… всё упомянутое относится исключительно к серверу ProvinceRP #3».
-Контент — мем-объявления в стиле газетных расклеек («ДРОВА БЕРЁЗОВЫЕ КОЛОТЫЕ», «ЗЕМЛЯ ВКУСНАЯ», «КАРТОШКА СВЕЖАЯ», «ДОСТАВКА НАВОЗА 24/7» от «МИХАИЛА ПАЛЫЧА» и «СТАНИСЛАВА ТВИНА»), УАЗы-буханки, грузовики с брёвнами,
-«ПОСТУПИТЬ В РОССИЙСКИЙ ИНСТИТУТ ЛЕСНЫХ СУЩЕСТВ НА КАФЕДРУ ШЕБУРШЕНИЯ», «МИША ПРИВЕТ», «ГРАЖДАНСКАЯ ОБОРОНА». Сохранённая копия страницы и картинки лежат в `vk\`.
+Это наш локальный паблик, собственно они и привели меня на гринтеч. Не пытайтесь вникнуть.
 
 ---
 
@@ -229,26 +227,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\apply.ps1 -Game "D:\Games\
 # вернуть стоковые файлы
 powershell -NoProfile -ExecutionPolicy Bypass -File .\restore.cmd   # или apply.ps1 -Restore
 ```
-
-# Выложить на GitHub и обновлять релизы
-
-Репозиторий: [github.com/PXNUNIX/freegreentechui](https://github.com/PXNUNIX/freegreentechui), ветка `main`, remote `origin` уже прописан локально.
-
-1. Отправь файлы на GitHub (при первом push Git Credential Manager откроет браузер для входа):
-   ```powershell
-   git push -u origin main
-   ```
-2. Собери архив для друзей и залей его в **Releases**:
-   ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File .\make-release.ps1 -Version 1.0.0
-   ```
-   На GitHub: **Releases → Draft a new release → Choose a tag → `v1.0.0` → Create new tag → Publish release**,
-   прикрепи в раздел «Attach binaries» файл `dist\LPH-Edition-v1.0.0.zip`, опиши изменения и нажми **Publish release**.
-3. Ссылка для друзей: [github.com/PXNUNIX/freegreentechui/releases/latest](https://github.com/PXNUNIX/freegreentechui/releases/latest) — там всегда последний архив.
-
-Как выпускать обновление: поменяй файлы мода → `install.ps1` (проверь у себя) → `make-release.ps1 -Version 1.0.1` →
-`git add -A; git commit -m "v1.0.1: ..."; git push` → новый Release с тегом `v1.0.1` и новым zip.
-Папки `backup\`, `vk\`, `dist\` и личный `GreenTech-server3.cmd` в git не попадают (см. `.gitignore`).
 
 # Предпросмотр без игры
 

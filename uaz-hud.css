@@ -1,0 +1,180 @@
+/* === HUD themes (custom, appended to App.css) =============================
+   .uazHud--sa | --ussr | --w95 | --min | --les
+   ======================================================================== */
+.uazHud{position:absolute;z-index:calc(var(--layerHud) + 1);pointer-events:none;-webkit-user-select:none;user-select:none;line-height:1;animation:uazHudIn .18s ease-out}
+@keyframes uazHudIn{0%{opacity:0;transform:translateY(-.8vh)}to{opacity:1;transform:none}}
+
+/* ---------------- GTA San Andreas ---------------- */
+.uazHud--sa{top:3vh;right:2.6vh;display:flex;flex-direction:column;align-items:flex-end;gap:.35vh;font-family:Bitter,"Gilroy",sans-serif;font-weight:600;color:#fff;
+--saOut:-.13vh -.13vh 0 #000,.13vh -.13vh 0 #000,-.13vh .13vh 0 #000,.13vh .13vh 0 #000,-.25vh -.06vh 0 #000,.25vh -.06vh 0 #000,-.25vh .06vh 0 #000,.25vh .06vh 0 #000,-.06vh -.25vh 0 #000,.06vh -.25vh 0 #000,-.06vh .25vh 0 #000,.06vh .25vh 0 #000,-.18vh -.18vh 0 #000,.18vh -.18vh 0 #000,-.18vh .18vh 0 #000,.18vh .18vh 0 #000,0 .42vh .6vh rgba(0,0,0,.6)}
+.uazHud--sa .saWeapon{display:flex;align-items:flex-end;gap:1.1vh;margin-bottom:.1vh}
+.uazHud--sa .saWeaponIcon{display:block;width:auto;height:6vh;max-width:15vh;object-fit:contain;filter:drop-shadow(.14vh 0 0 #000) drop-shadow(-.14vh 0 0 #000) drop-shadow(0 .14vh 0 #000) drop-shadow(0 -.14vh 0 #000) drop-shadow(0 .3vh .45vh rgba(0,0,0,.55))}
+.uazHud--sa .saAmmo{font-family:Bitter,"Gilroy",sans-serif;font-weight:600;font-size:2.5vh;color:#fff;text-shadow:var(--saOut);letter-spacing:.01em}
+.uazHud--sa .saClock{font-size:2.45vh;font-weight:600;color:#f1f1f1;text-shadow:var(--saOut);letter-spacing:.02em}
+.uazHud--sa .saMoney{font-size:3.2vh;font-weight:600;color:#49a53a;letter-spacing:.01em;text-shadow:var(--saOut)}
+.uazHud--sa .saBank{font-size:2.05vh;font-weight:600;color:#9fd67a;letter-spacing:.01em;text-shadow:var(--saOut);margin-top:-.15vh}
+.uazHud--sa .saBars{display:flex;flex-direction:column;align-items:flex-end;gap:.42vh;margin-top:.5vh}
+.uazHud--sa .saBar{width:13.6vh;height:1.02vh;box-sizing:content-box;background:#000000a6;border:.22vh solid #000;border-radius:.62vh;overflow:hidden;box-shadow:0 .18vh .4vh #00000080}
+.uazHud--sa .saBar i{display:block;height:100%;border-radius:.4vh;transition:width .15s linear}
+.uazHud--sa .saBar--hp i{background:linear-gradient(180deg,#ff6a5c 0%,#d33024 52%,#8f1710 100%)}
+.uazHud--sa .saBar--ar i{background:linear-gradient(180deg,#ffffff 0%,#cfd4d8 52%,#99a0a7 100%)}
+.uazHud--sa .saBar--food,.uazHud--sa .saBar--water{width:9vh;height:.62vh;border-width:.16vh}
+.uazHud--sa .saBar--food i{background:#ffcb13}
+.uazHud--sa .saBar--water i{background:#5cc8ff}
+
+/* ---------------- СССР ---------------- */
+.uazHud--ussr{top:3vh;right:2.4vh;width:36.5vh;font-family:"Roboto Condensed","Arial Narrow",sans-serif;font-weight:700;color:#efe4c8;text-transform:uppercase}
+.uazHud--ussr *{box-sizing:border-box}
+.ussrCard{position:relative;padding:1.35vh 1.6vh 1.4vh;border-radius:.35vh;border:.26vh solid #d8b25a;
+background:radial-gradient(120% 90% at 50% 0%,#a5261b 0%,#7c1711 46%,#4c0d09 100%);
+box-shadow:0 0 0 .12vh #2e0705,inset 0 0 0 .15vh #f0d78e4d,inset 0 0 2.8vh #1c0403a6,0 1.5vh 2.8vh #000000a6}
+.ussrCard:before{content:"";position:absolute;left:.5vh;right:.5vh;top:.5vh;bottom:.5vh;border:1px solid #f0d78e59;pointer-events:none}
+.ussrHead{display:flex;align-items:center;gap:.9vh;padding-bottom:.9vh;margin-bottom:.85vh;border-bottom:1px solid #f0d78e4d}
+.ussrStar{display:flex;width:3.1vh;height:3.1vh;color:#f4c95d;filter:drop-shadow(0 0 .45vh #ffb02e66);flex:none}
+.ussrStar svg{width:100%;height:100%;fill:currentColor}
+.ussrHead b{font-family:var(--display);font-weight:800;font-size:2.55vh;letter-spacing:.36em;color:#f7e8be;line-height:1;text-shadow:0 .15vh 0 #3a0806}
+.ussrHead i{margin-left:auto;font-style:normal;font-size:1.12vh;letter-spacing:.18em;color:#f2c75c}
+.ussrRow{display:grid;grid-template-columns:10.6vh minmax(0,1fr) 5.2vh;align-items:center;gap:.9vh;margin:.52vh 0}
+.ussrLabel{font-size:1.32vh;letter-spacing:.13em;color:#f0d9a8;white-space:nowrap}
+.ussrBar{position:relative;height:1.34vh;background:#2a0807;box-shadow:inset 0 0 0 .12vh #d8b25a80,0 .1vh 0 #ffffff1a;overflow:hidden}
+.ussrBar i{display:block;height:100%;transition:width .15s linear}
+.ussrRow--hp .ussrBar i{background:repeating-linear-gradient(135deg,#e7473a 0 .52vh,#b5271b .52vh 1.04vh)}
+.ussrRow--ar .ussrBar i{background:repeating-linear-gradient(135deg,#f2ead4 0 .52vh,#cdbf9d .52vh 1.04vh)}
+.ussrRow--food .ussrBar i{background:repeating-linear-gradient(135deg,#f0b542 0 .52vh,#c98c26 .52vh 1.04vh)}
+.ussrRow--water .ussrBar i{background:repeating-linear-gradient(135deg,#65b8e2 0 .52vh,#3f8fbd .52vh 1.04vh)}
+.ussrVal{font-size:1.42vh;text-align:right;color:#f7e8be;font-variant-numeric:tabular-nums}
+.ussrMoney{display:flex;align-items:baseline;gap:1vh;margin-top:.85vh;padding-top:.8vh;border-top:1px solid #f0d78e3d}
+.ussrMoney span{font-size:1.18vh;letter-spacing:.16em;color:#f2c75c}
+.ussrMoney b{margin-left:auto;font-family:"Roboto Condensed",sans-serif;font-weight:700;font-size:2.05vh;color:#faefd0;letter-spacing:.02em;white-space:nowrap}
+.ussrWeapon{display:flex;align-items:baseline;gap:1vh;margin-top:.55vh;padding-top:.75vh;border-top:1px solid #f0d78e3d}
+.ussrWeapon span{font-size:1.18vh;letter-spacing:.16em;color:#f2c75c;flex:none}
+.ussrWeapon b{margin-left:auto;font-size:1.5vh;letter-spacing:.05em;color:#faefd0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ussrWeapon em{font-style:normal;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:1.25vh;color:#f2c75c;flex:none}
+
+/* ---------------- Windows 95 ---------------- */
+.uazHud--w95{top:2.9vh;right:2.1vh;width:34.5vh;font-family:"MS Sans Serif",Tahoma,"Segoe UI",sans-serif;font-size:1.2vh;color:#000;text-align:left;font-weight:400}
+.uazHud--w95 *{box-sizing:border-box}
+.w95Win{background:#c0c0c0;padding:.3vh;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #dfdfdf,inset -2px -2px 0 #808080,inset 2px 2px 0 #fff,0 1.5vh 2.8vh #000000a8}
+.w95Title{display:flex;align-items:center;gap:.55vh;height:2.45vh;padding:0 .4vh 0 .5vh;background:linear-gradient(90deg,#000080 0%,#0a6fc2 60%,#1084d0 100%);color:#fff;font-weight:700;font-size:1.22vh;letter-spacing:.01em}
+.w95Icon{flex:none;width:1.7vh;height:1.5vh;display:block}
+.w95Title b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1}
+.w95Btns{display:flex;gap:.22vh;flex:none}
+.w95Btns i{display:flex;align-items:center;justify-content:center;width:1.95vh;height:1.85vh;background:#c0c0c0;color:#000;font-style:normal;font-weight:700;font-size:1.3vh;line-height:1;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf}
+.w95Menu{display:flex;gap:1.35vh;padding:.45vh .5vh .35vh;font-size:1.12vh;color:#000}
+.w95Body{margin:0 .3vh .3vh;padding:.95vh 1.05vh .5vh;box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff,inset 2px 2px 0 #000,inset -2px -2px 0 #dfdfdf}
+.w95Row{display:flex;align-items:center;gap:.75vh;margin-bottom:.62vh}
+.w95Label{width:8.4vh;flex:none;font-size:1.22vh}
+.w95Field{flex:1;height:1.72vh;background:#fff;padding:.16vh;box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #dfdfdf,0 0 0 1px #000}
+.w95Field i{display:block;height:100%;background:repeating-linear-gradient(90deg,#000080 0 1.02vh,transparent 1.02vh 1.18vh);transition:width .15s linear}
+.w95Num{width:4.6vh;flex:none;text-align:right;font-weight:700;font-size:1.22vh;font-variant-numeric:tabular-nums}
+.w95Hr{height:2px;border-top:1px solid #808080;border-bottom:1px solid #fff;margin:.75vh .1vh .8vh}
+.w95Line{display:flex;align-items:center;gap:.55vh;margin-bottom:.5vh;font-size:1.24vh;min-height:1.8vh}
+.w95Line b{font-weight:700;font-family:Tahoma,"MS Sans Serif",sans-serif;white-space:nowrap}
+.w95Line>span{flex:none}
+.w95Line:not(.w95Line--weapon) b{margin-left:auto}
+.w95Line em{font-style:normal;font-weight:700;font-family:Tahoma,sans-serif;font-size:1.12vh;margin-left:auto;padding-left:.6vh;white-space:nowrap;color:#000080}
+.w95WIcon{width:3.6vh;height:1.9vh;object-fit:contain;flex:none;filter:brightness(0)}
+.w95Status{display:flex;align-items:center;gap:1vh;margin:0 .3vh;padding:.35vh .55vh;font-size:1.05vh;box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff}
+.w95Status span{white-space:nowrap}
+.w95Status span+span{margin-left:auto}
+.w95Grip{width:1.15vh;height:1.15vh;flex:none;margin-left:.6vh;background:linear-gradient(135deg,transparent 0 44%,#808080 44% 54%,transparent 54% 68%,#808080 68% 78%,transparent 78%)}
+
+/* ---------------- Минимализм ---------------- */
+.uazHud--min{top:3vh;right:2.6vh;width:21vh;display:flex;flex-direction:column;align-items:flex-end;gap:.55vh;font-family:Inter,"SFProText",sans-serif;color:#f3f5f6;text-shadow:0 .16vh .6vh rgba(0,0,0,.55)}
+.uazHud--min *{box-sizing:border-box}
+.minStat{width:100%;display:flex;flex-direction:column;gap:.36vh}
+.minStatHead{display:flex;align-items:baseline;gap:.6vh}
+.minLabel{font-size:1.02vh;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#ffffff8c}
+.minVal{margin-left:auto;font-family:"JetBrains Mono",Consolas,monospace;font-size:1.48vh;font-weight:500;color:#fff}
+.minBar{width:100%;height:.24vh;background:#ffffff26;border-radius:.2vh;overflow:hidden}
+.minBar i{display:block;height:100%;border-radius:.2vh;background:#f6f7f8;transition:width .15s linear}
+.minStat--ar .minBar i{background:#ffffff80}
+.minStat--food .minBar i{background:#ffc247e6}
+.minStat--water .minBar i{background:#7cc8ffe6}
+.minSep{width:100%;height:1px;background:#ffffff2e;margin:.5vh 0 .4vh}
+.minMoney{display:flex;align-items:baseline;gap:.55vh}
+.minMoney b{font-size:2.7vh;font-weight:200;letter-spacing:.01em;color:#fff;line-height:1}
+.minMoney span{font-size:1.5vh;font-weight:300;color:#93e4b4}
+.minBank{display:flex;align-items:baseline;gap:.6vh;font-size:1.12vh;font-weight:400;color:#ffffff8c;letter-spacing:.02em}
+.minBank b{font-family:"JetBrains Mono",Consolas,monospace;font-weight:400;font-size:1.1vh;color:#ffffffc4}
+.minWeapon{display:flex;align-items:baseline;gap:.7vh;font-size:1.14vh;font-weight:400;letter-spacing:.05em;color:#ffffff99;margin-top:.15vh}
+.minWeapon b{font-family:"JetBrains Mono",Consolas,monospace;font-weight:500;color:#fff}
+
+/* ---------------- Лесопромхоз: Переваловский ЛесПромХоз#3 (VK, «нищий дизайн 2000-х») ---------------- */
+.uazHud--les{top:2.9vh;right:2.5vh;width:36.5vh;font-family:"Times New Roman",Times,serif;color:#1a1a1a;text-align:left;letter-spacing:0}
+.uazHud--les *{box-sizing:border-box}
+.lesCard{position:relative;background:repeating-linear-gradient(45deg,#ffffff 0 .9vh,#eaf1fb .9vh 1.8vh);border:.24vh solid #2a5ca8;border-radius:0;box-shadow:inset 0 0 0 .12vh #ffffff,.35vh .4vh 0 #8fa8c8,.55vh .9vh 1.8vh #00000073;transform:rotate(-1.3deg);transform-origin:100% 0;overflow:hidden}
+.lesTop{padding:.5vh .8vh .55vh;background:linear-gradient(180deg,#6fb4ef 0%,#2f7bd0 48%,#1b56a6 52%,#2a6fc2 100%);color:#fff;font-family:"Comic Sans MS","Comic Sans",cursive;font-weight:700;font-style:italic;font-size:1.08vh;letter-spacing:.02em;text-align:center;text-shadow:.08vh .1vh 0 #0f3570;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:.2vh solid #163f7d}
+.lesHead{display:flex;align-items:center;gap:.9vh;padding:1vh 1.1vh .65vh}
+.lesLogo{flex:none;width:7.4vh;height:7.4vh;padding:.3vh;background:#fff;border:.14vh solid #9db5d6;box-shadow:.16vh .2vh 0 #b3c4dc;transform:rotate(-4.5deg);margin:.15vh .4vh .1vh .25vh}
+.lesGear{display:block;width:100%;height:100%}
+.lesTitles{display:flex;flex-direction:column;line-height:1;min-width:0;transform:rotate(1.2deg);transform-origin:0 50%}
+.lesTitles span{font-family:"Times New Roman",Times,serif;font-weight:700;font-style:italic;font-size:1.45vh;letter-spacing:.04em;color:#1c3f94}
+.lesTitles b{font-family:"Comic Sans MS","Comic Sans",cursive;font-weight:700;font-style:italic;font-size:2.4vh;letter-spacing:-.01em;margin-top:.35vh;white-space:nowrap;line-height:1.05;background:linear-gradient(180deg,#fff76b 0%,#ffd400 42%,#ff8a00 78%,#e04a00 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.17vh #14357a;filter:drop-shadow(.16vh .2vh 0 #0c2252)}
+.lesTitles b i{font-style:italic;-webkit-text-fill-color:#ff2b2b;color:#ff2b2b;margin-left:.1em}
+.lesTitles em{font-style:italic;font-weight:700;font-size:1.15vh;color:#1c3f94;margin-top:.6vh;letter-spacing:.02em}
+.lesStats{padding:.35vh 1.1vh 0}
+.lesRow{display:grid;grid-template-columns:10.4vh minmax(0,1fr) 4.6vh;align-items:center;gap:.7vh;margin:.44vh 0}
+.lesLabel{font-family:"Comic Sans MS","Comic Sans",cursive;font-weight:700;font-size:1.34vh;letter-spacing:0;color:#14285c;white-space:nowrap}
+.lesTrack{position:relative;height:1.42vh;background:#ffffff;border:.14vh solid #7f9db9;box-shadow:inset .12vh .12vh 0 #b9c9dc;overflow:hidden}
+.lesTrack i{display:block;height:100%;transition:width .15s linear;box-shadow:inset 0 .14vh 0 #ffffff8c}
+.lesRow--hp .lesTrack i{background:linear-gradient(180deg,#ffb0a3 0%,#f43a25 48%,#b81208 100%)}
+.lesRow--ar .lesTrack i{background:linear-gradient(180deg,#c9efff 0%,#2f93e6 48%,#12518f 100%)}
+.lesRow--food .lesTrack i{background:linear-gradient(180deg,#ffeb9c 0%,#e3a71f 48%,#9a670c 100%)}
+.lesRow--water .lesTrack i{background:linear-gradient(180deg,#e3b27c 0%,#8a4a17 48%,#47220a 100%)}
+.lesVal{font-family:"Times New Roman",Times,serif;font-weight:700;font-style:italic;font-size:1.42vh;text-align:right;color:#111}
+.lesMoney{display:flex;gap:1.5vh;margin:.25vh 1.1vh 0;padding:.65vh 0 .55vh;border-top:.14vh dashed #2a5ca8}
+.lesMoney>div{display:flex;flex-direction:column;gap:.28vh;min-width:0}
+.lesMoney span{font-family:"Times New Roman",Times,serif;font-weight:700;font-style:italic;font-size:1.2vh;color:#333}
+.lesMoney b{font-family:"Comic Sans MS","Comic Sans",cursive;font-weight:700;font-size:2.02vh;white-space:nowrap;line-height:1;letter-spacing:-.01em}
+.lesCash{color:#d40000;text-shadow:.08vh .1vh 0 #ffe08a}
+.lesBank{color:#0a4fb0;text-shadow:.08vh .1vh 0 #bfe0ff}
+.lesFoot{display:flex;align-items:baseline;gap:.8vh;margin:0 1.1vh;padding:.1vh 0 .55vh;font-family:"Comic Sans MS","Comic Sans",cursive;font-weight:700;font-size:1.24vh;color:#14285c}
+.lesFoot span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lesFoot b{margin-left:auto;font-family:"Times New Roman",Times,serif;font-weight:700;font-style:italic;font-size:1.32vh;flex:none}
+.lesAd{padding:.5vh .6vh .55vh;background:#fff200;border-top:.16vh solid #b38b00;border-bottom:.16vh solid #b38b00;color:#d00000;font-family:"Comic Sans MS","Comic Sans",cursive;font-weight:700;font-size:1.1vh;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em;text-shadow:.06vh .06vh 0 #ffffffb3}
+.lesBottom{display:flex;align-items:center;gap:.5vh;padding:.42vh .9vh .48vh;background:#f4f7fb;font-family:"Times New Roman",Times,serif;font-size:1.06vh;color:#333}
+.lesBottom b{margin-left:.15vh;padding:.12vh .45vh .08vh;background:#000;color:#3cff4a;font-family:Siekoo,"JetBrains Mono",monospace;font-weight:400;font-size:1.12vh;letter-spacing:.12em;line-height:1}
+.lesBottom i{margin-left:auto;font-style:italic;color:#777;font-size:1vh;white-space:nowrap}
+
+/* ---------------- GTA IV ---------------- */
+.uazHud--gta4{top:3vh;right:2.6vh;display:flex;flex-direction:column;align-items:flex-end;gap:.4vh;font-family:"Roboto Condensed","Arial Narrow",sans-serif;font-weight:700;color:#fff;letter-spacing:.02em;
+--g4Out:-.1vh -.1vh 0 #000,.1vh -.1vh 0 #000,-.1vh .1vh 0 #000,.1vh .1vh 0 #000,-.2vh 0 0 #000,.2vh 0 0 #000,0 -.2vh 0 #000,0 .2vh 0 #000,0 .28vh .4vh rgba(0,0,0,.55)}
+.uazHud--gta4 .g4Weapon{display:flex;align-items:flex-end;gap:1vh;margin-bottom:.15vh}
+.uazHud--gta4 .g4WeaponIcon{display:block;height:5.6vh;width:auto;max-width:14vh;object-fit:contain;filter:drop-shadow(.12vh 0 0 #000) drop-shadow(-.12vh 0 0 #000) drop-shadow(0 .12vh 0 #000) drop-shadow(0 -.12vh 0 #000) drop-shadow(0 .26vh .4vh rgba(0,0,0,.55))}
+.uazHud--gta4 .g4Weapon b{font-size:2.35vh;color:#f3f3f3;text-shadow:var(--g4Out);letter-spacing:.03em}
+.uazHud--gta4 .g4Money{margin-top:.45vh;font-size:2.7vh;color:#8ab53e;text-shadow:var(--g4Out);letter-spacing:.02em;line-height:1}
+.uazHud--gta4 .g4Bank{font-size:1.85vh;color:#a8c97a;text-shadow:var(--g4Out);line-height:1}
+.uazHud--gta4 .g4Bars{display:flex;flex-direction:column;align-items:flex-end;gap:.38vh;margin-top:.55vh}
+.uazHud--gta4 .g4Bar{width:12.4vh;height:.82vh;background:#000000a6;border-radius:.22vh;overflow:hidden;box-shadow:0 0 0 .2vh #000000b8}
+.uazHud--gta4 .g4Bar i{display:block;height:100%;transition:width .15s linear;border-radius:.12vh}
+.uazHud--gta4 .g4Bar--hp i{background:#6aa632}
+.uazHud--gta4 .g4Bar--ar i{background:#3e7fc0}
+.uazHud--gta4 .g4Bar--food,.uazHud--gta4 .g4Bar--water{width:8.4vh;height:.52vh}
+.uazHud--gta4 .g4Bar--food i{background:#ffb32a}
+.uazHud--gta4 .g4Bar--water i{background:#48b0e8}
+
+/* ---------------- GTA V ---------------- */
+.uazHud--gta5{top:3vh;right:2.6vh;display:flex;flex-direction:column;align-items:flex-end;gap:.35vh;font-family:"Roboto Condensed","Arial Narrow",sans-serif;font-weight:700;color:#fff;letter-spacing:.02em;
+--g5Out:-.09vh -.09vh 0 #000000e6,.09vh -.09vh 0 #000000e6,-.09vh .09vh 0 #000000e6,.09vh .09vh 0 #000000e6,-.19vh 0 0 #000000d9,.19vh 0 0 #000000d9,0 -.19vh 0 #000000d9,0 .19vh 0 #000000d9,0 .3vh .5vh rgba(0,0,0,.5)}
+.uazHud--gta5 .g5Weapon{display:flex;align-items:flex-end;gap:1vh;margin-bottom:.2vh}
+.uazHud--gta5 .g5WeaponIcon{display:block;height:6.2vh;width:auto;max-width:15vh;object-fit:contain;filter:drop-shadow(.1vh 0 0 #000000d9) drop-shadow(-.1vh 0 0 #000000d9) drop-shadow(0 .1vh 0 #000000d9) drop-shadow(0 -.1vh 0 #000000d9) drop-shadow(0 .32vh .55vh rgba(0,0,0,.55))}
+.uazHud--gta5 .g5Ammo{font-size:2.7vh;color:#fff;text-shadow:var(--g5Out);line-height:1;letter-spacing:.01em}
+.uazHud--gta5 .g5Ammo i{font-style:normal;font-size:.62em;font-weight:700;color:#d5dbe0;margin-left:.18em;letter-spacing:.02em}
+.uazHud--gta5 .g5Money{margin-top:.35vh;display:flex;align-items:baseline;gap:.12vh;font-size:3vh;color:#7cc243;text-shadow:var(--g5Out);line-height:1;font-style:italic}
+.uazHud--gta5 .g5Money i{font-style:normal;font-size:.82em;margin-right:.06em}
+.uazHud--gta5 .g5Bank{display:flex;align-items:baseline;gap:.45vh;font-size:1.75vh;color:#e9eef1;text-shadow:var(--g5Out);line-height:1;font-style:italic}
+.uazHud--gta5 .g5Bank span{font-size:.72em;letter-spacing:.14em;color:#c3cdd4}
+.uazHud--gta5 .g5Bank i{font-style:normal;color:#7cc243;margin-right:.05em}
+.uazHud--gta5 .g5Bars{display:flex;flex-direction:column;align-items:flex-end;gap:.4vh;margin-top:.6vh}
+.uazHud--gta5 .g5Bar{width:13.6vh;height:.78vh;background:#0000008c;border-radius:1vh;overflow:hidden;box-shadow:0 0 0 .12vh #00000073,0 .18vh .4vh #00000059}
+.uazHud--gta5 .g5Bar i{display:block;height:100%;border-radius:1vh;transition:width .15s linear}
+.uazHud--gta5 .g5Bar--hp i{background:linear-gradient(180deg,#86d55b 0%,#5fb83a 100%)}
+.uazHud--gta5 .g5Bar--ar i{background:linear-gradient(180deg,#62b8f0 0%,#3a93d6 100%)}
+.uazHud--gta5 .g5Bar--food,.uazHud--gta5 .g5Bar--water{width:9vh;height:.5vh}
+.uazHud--gta5 .g5Bar--food i{background:#ffbe33}
+.uazHud--gta5 .g5Bar--water i{background:#52b9ee}
+
+/* menu row with 6 HUD options: allow wrapping instead of clipping */
+.menuPane .menuRow:has(> .pick button:nth-child(6)) .pick{flex-wrap:wrap;row-gap:.55vh;max-width:100%}
+.menuPane .menuRow:has(> .pick button:nth-child(6)) .pick button{white-space:nowrap}

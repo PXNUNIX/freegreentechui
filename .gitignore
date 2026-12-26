@@ -1,0 +1,8 @@
+# Локальные служебные файлы (не нужны друзьям и не коммитятся)
+/backup/
+/vk/
+/dist/
+/GreenTech-server3.cmd
+*.lnk
+Thumbs.db
+desktop.ini

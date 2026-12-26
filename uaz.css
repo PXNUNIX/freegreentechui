@@ -1,0 +1,437 @@
+/* === Speedometer skins (custom, appended to App.css) =====================
+   .speedo.uazRoot = custom speedometer wrapper (stock .speedo stays untouched)
+   round panels: .uazPanel.v-uaz | .v-cls | .v-gaz | .v-trk
+   digital panel: .uazPanelMid (inside .uazPanel.v-mid? no - own panel)
+   ======================================================================== */
+.speedo.uazRoot{--sp:24vh;--spLine:#efe9d6;--spDim:#b8b29d;--spLive:#6fdc78;--spFar:#5b9bff;--spWarn:#ffb020;--spAlarm:#ff4d3f;width:auto;right:2.2vh;bottom:2.2vh;align-items:stretch;font-family:var(--sans)}
+.speedo.uazRoot:before{display:none}
+
+/* --- stamped olive-drab instrument panel (UAZ-469, default) --- */
+.uazPanel{position:relative;display:flex;align-items:stretch;gap:calc(var(--sp)*.045);padding:calc(var(--sp)*.042) calc(var(--sp)*.042) calc(var(--sp)*.04) calc(var(--sp)*.046);border-radius:calc(var(--sp)*.06);border:1px solid #12170c;box-sizing:border-box;
+background:
+  radial-gradient(38% 55% at 84% 16%,#1d241140 0%,#1d241100 70%),
+  radial-gradient(32% 42% at 10% 90%,#77844f2b 0%,#77844f00 70%),
+  radial-gradient(120% 80% at 0% 0%,#ffffff1c 0%,#ffffff00 42%),
+  radial-gradient(90% 70% at 100% 100%,#0000004d 0%,#00000000 60%),
+  linear-gradient(180deg,#5d6a42 0%,#4a5632 26%,#3d4829 62%,#2f3920 100%);
+box-shadow:
+  inset 0 1px 0 #ffffff30,inset 0 0 0 1px #00000030,inset 0 calc(var(--sp)*-.02) calc(var(--sp)*.045) #00000066,inset 0 0 calc(var(--sp)*.09) #00000038,
+  0 calc(var(--sp)*.055) calc(var(--sp)*.11) #000000a8,0 calc(var(--sp)*.008) calc(var(--sp)*.014) #000000cc}
+.uazBolt{position:absolute;width:calc(var(--sp)*.03);height:calc(var(--sp)*.03);border-radius:50%;z-index:3;
+background:radial-gradient(circle at 36% 30%,#d6d2bf 0%,#8f8c7b 34%,#3f3f37 70%,#1a1b16 100%);
+box-shadow:0 1px 1px #000000cc,inset 0 -1px 1px #00000080,0 0 0 1px #0e110a99}
+.uazBolt:after{content:"";position:absolute;left:19%;right:19%;top:45%;height:11%;border-radius:1px;background:#10120ccc;transform:rotate(-32deg)}
+.uazBolt--tl{left:calc(var(--sp)*.014);top:calc(var(--sp)*.014)}
+.uazBolt--tr{right:calc(var(--sp)*.014);top:calc(var(--sp)*.014)}
+.uazBolt--bl{left:calc(var(--sp)*.014);bottom:calc(var(--sp)*.014)}
+.uazBolt--br{right:calc(var(--sp)*.014);bottom:calc(var(--sp)*.014)}
+
+/* --- main speedometer dial (shared parts) --- */
+.uazSpeedo{position:relative;width:var(--sp);flex:none}
+.uazDial{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 calc(var(--sp)*.012) calc(var(--sp)*.02) rgba(0,0,0,.55))}
+.uazTick{stroke:#efe9d6;stroke-linecap:butt}
+.uazTick--major{stroke-width:4.2}
+.uazTick--medium{stroke-width:2.5}
+.uazTick--minor{stroke-width:1.4;stroke:#dcd6c2}
+.uazNum{fill:#f2ecda;font-family:"Roboto Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:25px;letter-spacing:.2px;text-anchor:middle;dominant-baseline:central}
+.uazArcThin{fill:none;stroke:#efe9d6;stroke-opacity:.5;stroke-width:1.6}
+.uazArcSoft{fill:none;stroke:#efe9d6;stroke-opacity:.2;stroke-width:1.1}
+.uazBrand{fill:#f0ead8;font-family:var(--display);font-weight:800;font-size:25px;letter-spacing:8px;text-anchor:middle}
+.trkZone{fill:none;stroke-width:3.6;stroke-linecap:butt;opacity:.9}
+.uazUnit{fill:#d5cfba;fill-opacity:.72;font-family:"Roboto Condensed",sans-serif;font-weight:700;font-size:10px;letter-spacing:3.2px;text-anchor:middle}
+.uazOdoFrame{fill:#080906;stroke:#efe9d6;stroke-opacity:.4;stroke-width:1.8}
+.uazOdoDigit{fill:#f3eedc;font-family:"JetBrains Mono",Consolas,monospace;font-weight:600;font-size:20px;text-anchor:middle;dominant-baseline:central}
+.uazOdoSep{stroke:#000000;stroke-opacity:.7;stroke-width:1}
+.uazNeedleBlade{fill:url(#uazNeedleG)}
+.uazBeamHalo{transition:opacity .16s ease}
+.uazBeamLens{transition:fill .14s ease}
+
+/* --- right column: fuel gauge, warning lenses, plate --- */
+.uazSide{width:calc(var(--sp)*.435);flex:none;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(var(--sp)*.012) 0 calc(var(--sp)*.018);box-sizing:border-box}
+.uazFuel{width:100%;line-height:0}
+.uazFuelDial{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 calc(var(--sp)*.01) calc(var(--sp)*.016) rgba(0,0,0,.5))}
+.uazFuelCap{fill:#d9d3be;fill-opacity:.72;font-family:"Roboto Condensed",sans-serif;font-weight:700;font-size:8.4px;letter-spacing:1.9px;text-anchor:middle}
+.uazFuelTick{stroke:#efe9d6;stroke-width:1.9;stroke-linecap:butt}
+.uazFuelTick--minor{stroke-width:1.2;stroke:#dcd6c2}
+.uazFuelNum{fill:#f2ecda;font-family:"Roboto Condensed",sans-serif;font-weight:700;font-size:12.5px;text-anchor:middle;dominant-baseline:central}
+.uazFuelPct{fill:#f3eedc;font-family:"JetBrains Mono",Consolas,monospace;font-weight:600;font-size:12px;text-anchor:middle}
+.uazFuel.is-low .uazFuelPct{fill:#ff5c4d}
+.uazLamps{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;align-content:center;gap:calc(var(--sp)*.028) calc(var(--sp)*.034)}
+.uazLens{position:relative;display:flex;align-items:center;justify-content:center;width:calc(var(--sp)*.108);height:calc(var(--sp)*.108);border-radius:50%;box-sizing:border-box;
+background:radial-gradient(circle at 34% 28%,#ffffff1c 0%,#ffffff00 46%),#0e110b;
+box-shadow:inset 0 0 0 1px #ffffff1f,inset 0 calc(var(--sp)*.008) calc(var(--sp)*.016) #000000b3,0 1px 0 #ffffff14,0 calc(var(--sp)*.006) calc(var(--sp)*.012) #00000080;
+--lens:#7df08c;--lensOff:#7df08c5c}
+.uazLens:after{content:"";position:absolute;left:16%;right:16%;top:10%;height:30%;border-radius:50%;background:linear-gradient(180deg,#ffffff33,#ffffff00);pointer-events:none}
+.uazLens--green{--lens:#7df08c;--lensOff:#7df08c5c}
+.uazLens--amber{--lens:#ffc247;--lensOff:#ffc24759}
+.uazLens--red{--lens:#ff5c4d;--lensOff:#ff5c4d59}
+.uazLens--green.on{box-shadow:inset 0 0 0 1px #ffffff26,inset 0 0 calc(var(--sp)*.04) #4fd96a4d,0 1px 0 #ffffff14,0 calc(var(--sp)*.006) calc(var(--sp)*.012) #00000080}
+.uazLens--amber.on{box-shadow:inset 0 0 0 1px #ffffff26,inset 0 0 calc(var(--sp)*.04) #ffb0204d,0 1px 0 #ffffff14,0 calc(var(--sp)*.006) calc(var(--sp)*.012) #00000080}
+.uazLens--red.on{box-shadow:inset 0 0 0 1px #ffffff26,inset 0 0 calc(var(--sp)*.04) #ff4d3f4d,0 1px 0 #ffffff14,0 calc(var(--sp)*.006) calc(var(--sp)*.012) #00000080}
+.uazLens .speedoLamp{position:relative;z-index:1;width:62%;height:62%;opacity:1;flex:none;stroke:var(--lensOff);fill:none;stroke-linecap:round;stroke-linejoin:round;transition:stroke .14s,filter .14s}
+.uazLens .speedoLamp .solid{fill:var(--lensOff);stroke:none}
+.uazLens .speedoLamp.on,.uazLens .speedoLamp.on.live,.uazLens .speedoLamp.on.far,.uazLens .speedoLamp.on.warn,.uazLens .speedoLamp.on.alarm{stroke:var(--lens);filter:drop-shadow(0 0 calc(var(--sp)*.008) var(--lens)) drop-shadow(0 0 calc(var(--sp)*.028) var(--lens))}
+.uazLens .speedoLamp.on .solid{fill:var(--lens)}
+.uazPlate{display:flex;align-items:center;justify-content:center;width:96%;height:calc(var(--sp)*.108);box-sizing:border-box;padding-bottom:.08em;border-radius:calc(var(--sp)*.014);
+background:linear-gradient(180deg,#1c2314 0%,#11160c 100%);
+box-shadow:inset 0 0 0 1px #ffffff1a,inset 0 calc(var(--sp)*.008) calc(var(--sp)*.016) #00000099,0 1px 0 #ffffff1a,0 2px 3px #000000a6;
+color:#e7d6a2;font-family:var(--display);font-weight:800;font-size:calc(var(--sp)*.066);letter-spacing:.09em;line-height:1;text-transform:uppercase;text-shadow:0 1px 0 #000000e6,0 0 4px #00000080;white-space:nowrap}
+
+/* --- gear gate & train lever: matching army palette (custom wrapper only) --- */
+.uazRoot .speedoGate.manual{width:calc(var(--sp)*.33);height:calc(var(--sp)*.33);right:100%;bottom:calc(var(--sp)*.015);margin-right:calc(var(--sp)*.028)}
+.uazRoot .speedoGate.automatic{width:calc(var(--sp)*.13);height:calc(var(--sp)*.33);right:100%;bottom:calc(var(--sp)*.015);margin-right:calc(var(--sp)*.028)}
+.uazRoot .speedoLever{right:100%;bottom:calc(var(--sp)*.015);margin-right:calc(var(--sp)*.028);width:calc(var(--sp)*.24);height:calc(var(--sp)*.4)}
+.uazRoot .speedoGateCase{stroke:#0a0c07e6;stroke-width:6}
+.uazRoot .speedoGatePath{stroke:#e3dab48c;stroke-width:2.2}
+.uazRoot .speedoGate circle{fill:#1b2213e0;stroke:#d9d0aa99;stroke-width:2.4}
+.uazRoot .speedoGate text{fill:#ece5cd;font-family:"Roboto Condensed",var(--sans);font-size:19px;font-weight:700}
+.uazRoot .speedoGate .on.live circle{stroke:#79e388}
+.uazRoot .speedoGate .on.warn circle{stroke:#ffc247}
+.uazRoot .speedoGate .on.alarm circle{stroke:#ff5c4d}
+.uazRoot .speedoGate .on.live text{fill:#79e388}
+.uazRoot .speedoGate .on.warn text{fill:#ffc247}
+.uazRoot .speedoGate .on.alarm text{fill:#ff5c4d}
+.uazRoot .speedoLeverBase,.uazRoot .speedoLeverShaft{fill:#161c10e6}
+.uazRoot .speedoLeverBase{stroke-width:6}
+.uazRoot .speedoLever path,.uazRoot .speedoLever rect{stroke:#090b07d9;stroke-width:5}
+/* gate & lever accents per style */
+.uazRoot:has(.v-cls) .speedoGate circle{fill:#161617e6;stroke:#cfcfc9a6}
+.uazRoot:has(.v-cls) .speedoLeverBase,.uazRoot:has(.v-cls) .speedoLeverShaft{fill:#17171ae6}
+.uazRoot:has(.v-gaz) .speedoGate circle{fill:#232a2de6;stroke:#cfd9d7a6}
+.uazRoot:has(.v-gaz) .speedoLeverBase,.uazRoot:has(.v-gaz) .speedoLeverShaft{fill:#1a2022e6}
+.uazRoot:has(.uazPanelMid) .speedoGate circle{fill:#0a1522e6;stroke:#6fb6e0a6}
+.uazRoot:has(.uazPanelMid) .speedoGate text{fill:#dcefff}
+.uazRoot:has(.uazPanelMid) .speedoGatePath{stroke:#7fb6da99}
+.uazRoot:has(.uazPanelMid) .speedoLeverBase,.uazRoot:has(.uazPanelMid) .speedoLeverShaft{fill:#0b1420e6}
+
+/* ======================================================================== */
+/*  Классика (low class, ВАЗ/Лада classic dashboard)                         */
+/* ======================================================================== */
+.v-cls.uazPanel{padding:calc(var(--sp)*.04) calc(var(--sp)*.044) calc(var(--sp)*.04) calc(var(--sp)*.046);border-radius:calc(var(--sp)*.085);border:1px solid #000;gap:calc(var(--sp)*.045);
+background:
+  linear-gradient(180deg,#ffffff0f 0%,#ffffff00 12%,#00000000 86%,#0000004d 100%),
+  linear-gradient(180deg,#2c2c2f 0%,#1b1b1d 42%,#101012 100%);
+box-shadow:
+  inset 0 1px 0 #ffffff30,inset 0 0 0 1px #ffffff0d,inset 0 calc(var(--sp)*-.025) calc(var(--sp)*.05) #00000073,
+  0 calc(var(--sp)*.055) calc(var(--sp)*.11) #000000b3,0 calc(var(--sp)*.008) calc(var(--sp)*.014) #000000cc}
+.v-cls .uazBolt{display:none}
+.v-cls .uazTick{stroke:#f1f1ee}
+.v-cls .uazTick--minor{stroke:#d9d9d5}
+.v-cls .uazNum{fill:#f6f3ea;font-style:italic;font-size:26px}
+.v-cls .uazArcThin{stroke:#ffffff;stroke-opacity:.5}
+.v-cls .uazArcSoft{stroke:#ffffff;stroke-opacity:.22}
+.clsBrand{fill:#e9e7df;font-family:"Roboto Condensed",sans-serif;font-weight:700;font-style:italic;font-size:17px;letter-spacing:4.2px;text-anchor:middle}
+.v-cls .uazFuelCap{fill:#d6d4cc;fill-opacity:.7}
+.v-cls .uazPlate{background:linear-gradient(180deg,#2c2c2f 0%,#101012 100%);color:#f1efe7;font-family:"Roboto Condensed",sans-serif;font-weight:700;letter-spacing:.18em;font-size:calc(var(--sp)*.062)}
+
+/* ======================================================================== */
+/*  ГАЗель (grey utility plastic + teal LCD)                                  */
+/* ======================================================================== */
+.v-gaz.uazPanel{border-color:#2b3134;border-radius:calc(var(--sp)*.055);gap:calc(var(--sp)*.045);
+background:
+  linear-gradient(180deg,#ffffff52 0%,#ffffff14 9%,#ffffff00 24%,#00000000 80%,#00000038 100%),
+  linear-gradient(180deg,#a3aaad 0%,#858c8f 40%,#666d70 100%);
+box-shadow:
+  inset 0 1px 0 #ffffff8c,inset 0 0 0 1px #00000026,inset 0 calc(var(--sp)*-.025) calc(var(--sp)*.05) #00000059,
+  0 calc(var(--sp)*.055) calc(var(--sp)*.11) #000000a8,0 calc(var(--sp)*.008) calc(var(--sp)*.014) #000000b3}
+.v-gaz .uazBolt{background:radial-gradient(circle at 36% 30%,#eef1f2 0%,#9aa1a4 34%,#4a5053 70%,#1e2224 100%)}
+.v-gaz .uazTick{stroke:#eef4f2}
+.v-gaz .uazTick--minor{stroke:#c9d4d2}
+.v-gaz .uazNum{fill:#f2f7f5;font-size:23px}
+.v-gaz .uazArcThin{stroke:#e8f2ef;stroke-opacity:.46}
+.v-gaz .uazArcSoft{stroke:#9fe8d4;stroke-opacity:.26}
+.gazBrand{fill:#e8f0ee;font-family:var(--display);font-weight:800;font-size:27px;letter-spacing:7px;text-anchor:middle}
+.v-gaz .uazOdoFrame{fill:#04211c;stroke:#7ff5cf;stroke-opacity:.5}
+.v-gaz .uazOdoDigit{fill:#8df8d4;font-family:Siekoo,"JetBrains Mono",monospace;font-weight:400;font-size:19px;letter-spacing:.5px}
+.v-gaz .uazOdoSep{stroke:#0d4036;stroke-opacity:.95}
+.v-gaz .uazUnit{fill:#a9ecd9;fill-opacity:.82}
+.v-gaz .uazFuelCap{fill:#d4e8e2;fill-opacity:.82}
+.v-gaz .uazFuelNum{fill:#f2f7f5}
+.v-gaz .uazFuelTick{stroke:#eef4f2}
+.v-gaz .uazFuelTick--minor{stroke:#c9d4d2}
+.v-gaz .uazFuelPct{fill:#8df8d4;font-family:Siekoo,"JetBrains Mono",monospace;font-weight:400;font-size:13px}
+.v-gaz .uazFuel.is-low .uazFuelPct{fill:#ff5c4d}
+.v-gaz .uazLens{box-shadow:inset 0 0 0 1px #00000059,inset 0 calc(var(--sp)*.008) calc(var(--sp)*.016) #000000b3,0 1px 0 #ffffff59,0 calc(var(--sp)*.006) calc(var(--sp)*.012) #00000066}
+.v-gaz .uazPlate{background:linear-gradient(180deg,#2a3134 0%,#141a1c 100%);color:#eaf3f0;font-family:var(--display);font-weight:800;letter-spacing:.08em;font-size:calc(var(--sp)*.07);box-shadow:inset 0 0 0 1px #ffffff26,inset 0 calc(var(--sp)*.008) calc(var(--sp)*.016) #00000099,0 1px 0 #ffffff52,0 2px 3px #00000073}
+
+/* ======================================================================== */
+/*  Фура / грузовик (gunmetal + amber backlight)                              */
+/* ======================================================================== */
+.v-trk.uazPanel{border-color:#07080a;border-radius:calc(var(--sp)*.04);gap:calc(var(--sp)*.045);padding:calc(var(--sp)*.046) calc(var(--sp)*.042) calc(var(--sp)*.044) calc(var(--sp)*.046);
+background:
+  linear-gradient(180deg,#ffffff17 0%,#ffffff00 10%,#00000000 82%,#00000059 100%),
+  linear-gradient(180deg,#3b4045 0%,#272b2f 38%,#15171a 100%);
+box-shadow:
+  inset 0 1px 0 #ffffff2b,inset 0 0 0 1px #00000059,inset 0 calc(var(--sp)*-.025) calc(var(--sp)*.05) #000000a6,
+  0 calc(var(--sp)*.055) calc(var(--sp)*.11) #000000cc,0 calc(var(--sp)*.008) calc(var(--sp)*.014) #000000cc}
+.v-trk .uazBolt{width:calc(var(--sp)*.034);height:calc(var(--sp)*.034);background:radial-gradient(circle at 36% 30%,#e4e0d2 0%,#9d998a 34%,#45443d 70%,#1a1b17 100%)}
+.v-trk .uazTick{stroke:#ffd89a}
+.v-trk .uazTick--major{stroke-width:4.6}
+.v-trk .uazTick--minor{stroke:#dfb06c}
+.v-trk .uazNum{fill:#ffe9c4;font-weight:800;font-size:27px}
+.v-trk .uazArcSoft{stroke:#ffcf85;stroke-opacity:.2}
+.trkBrand{fill:#ffbf55;font-family:"Roboto Condensed",sans-serif;font-weight:700;font-size:14px;letter-spacing:6.5px;text-anchor:middle}
+.v-trk .uazOdoFrame{fill:#130e07;stroke:#ffbf55;stroke-opacity:.5}
+.v-trk .uazOdoDigit{fill:#ffd48c;font-family:"JetBrains Mono",Consolas,monospace;font-weight:600;font-size:20px}
+.v-trk .uazOdoSep{stroke:#4a3413;stroke-opacity:.9}
+.v-trk .uazUnit{fill:#f0bd6a;fill-opacity:.8}
+.v-trk .uazFuelCap{fill:#e8bd7a;fill-opacity:.78}
+.v-trk .uazFuelNum{fill:#ffe3b3}
+.v-trk .uazFuelTick{stroke:#ffd89a}
+.v-trk .uazFuelTick--minor{stroke:#dfb06c}
+.v-trk .uazFuelPct{fill:#ffd48c}
+.v-trk .uazFuel.is-low .uazFuelPct{fill:#ff5c4d}
+.v-trk .uazPlate{background:linear-gradient(180deg,#1b1712 0%,#0c0a07 100%);color:#ffc45e;font-family:var(--display);font-weight:800;letter-spacing:.06em;font-size:calc(var(--sp)*.058);box-shadow:inset 0 0 0 1px #ffbf5533,inset 0 calc(var(--sp)*.008) calc(var(--sp)*.016) #000000b3,0 1px 0 #ffbf5526,0 2px 3px #000000a6;text-shadow:0 0 6px #ff9d1a59}
+
+/* ======================================================================== */
+/*  Современный (middle class): digital-analog glass cluster                  */
+/* ======================================================================== */
+.uazPanelMid{position:relative;display:block;width:calc(var(--sp)*1.66);box-sizing:border-box;padding:calc(var(--sp)*.046) calc(var(--sp)*.058) calc(var(--sp)*.042);border-radius:calc(var(--sp)*.078);border:1px solid #0a1520;overflow:hidden;
+background:
+  linear-gradient(118deg,#ffffff12 0%,#ffffff00 22%,#ffffff00 80%,#ffffff08 100%),
+  radial-gradient(95% 125% at 50% 0%,#172b45 0%,#0a1422 48%,#05080e 100%);
+box-shadow:
+  inset 0 1px 0 #ffffff1f,inset 0 0 0 1px #00000059,inset 0 calc(var(--sp)*-.03) calc(var(--sp)*.06) #00000080,
+  0 calc(var(--sp)*.055) calc(var(--sp)*.11) #000000b3,0 0 calc(var(--sp)*.12) #2e8bff24}
+.uazPanelMid:after{content:"";position:absolute;left:0;right:0;top:0;height:38%;background:linear-gradient(180deg,#ffffff0a,#ffffff00);pointer-events:none}
+.midHead{position:relative;z-index:1;display:flex;align-items:center;gap:calc(var(--sp)*.05);margin-bottom:calc(var(--sp)*.012)}
+.midBrand{display:flex;flex-direction:column;line-height:1;margin-right:auto}
+.midBrand b{font-family:var(--display);font-weight:800;font-size:calc(var(--sp)*.056);letter-spacing:.3em;color:#dcefff}
+.midBrand span{margin-top:calc(var(--sp)*.018);font-family:"Roboto Condensed",sans-serif;font-weight:700;font-size:calc(var(--sp)*.034);letter-spacing:.24em;color:#6f8ba6}
+.midGear{display:flex;align-items:baseline;gap:calc(var(--sp)*.028);padding:calc(var(--sp)*.018) calc(var(--sp)*.05);border-radius:calc(var(--sp)*.03);background:#ffffff0a;box-shadow:inset 0 0 0 1px #ffffff17}
+.midGear b{font-family:Siekoo,"JetBrains Mono",monospace;font-size:calc(var(--sp)*.08);color:#eaf7ff;line-height:1;text-shadow:0 0 calc(var(--sp)*.05) #4fd6ff99}
+.midGear i{font-family:"Roboto Condensed",sans-serif;font-style:normal;font-weight:700;font-size:calc(var(--sp)*.036);letter-spacing:.16em;color:#7fa3c4}
+.midGear.is-off b{color:#5d748c;text-shadow:none}
+.midLamps{display:flex;align-items:center;gap:calc(var(--sp)*.028)}
+.midLamp{display:flex;align-items:center;justify-content:center;width:calc(var(--sp)*.102);height:calc(var(--sp)*.102);border-radius:50%;background:#ffffff08;box-shadow:inset 0 0 0 1px #ffffff12;--lens:#7df08c;--lensOff:#54687d;box-sizing:border-box}
+.midLamp--green{--lens:#7df08c}
+.midLamp--amber{--lens:#ffc247}
+.midLamp--red{--lens:#ff5c4d}
+.midLamp .speedoLamp{width:56%;height:56%;opacity:1;stroke:var(--lensOff);fill:none;flex:none;stroke-linecap:round;stroke-linejoin:round;transition:stroke .14s,filter .14s}
+.midLamp .speedoLamp .solid{fill:var(--lensOff);stroke:none}
+.midLamp .speedoLamp.on,.midLamp .speedoLamp.on.live,.midLamp .speedoLamp.on.far,.midLamp .speedoLamp.on.warn,.midLamp .speedoLamp.on.alarm{stroke:var(--lens);filter:drop-shadow(0 0 calc(var(--sp)*.008) var(--lens)) drop-shadow(0 0 calc(var(--sp)*.03) var(--lens))}
+.midLamp .speedoLamp.on .solid{fill:var(--lens)}
+.midGaugeWrap{position:relative;width:100%}
+.midGauge{display:block;width:100%;height:auto;overflow:visible}
+.midArcBg{fill:none;stroke:#ffffff14;stroke-width:7;stroke-linecap:round}
+.midArcFill{fill:none;stroke:url(#midArcG);stroke-width:7;stroke-linecap:round;transition:stroke-dasharray .12s linear;filter:drop-shadow(0 0 .9vh #3fc4ff80)}
+.midArcTip{fill:#f2fbff;filter:drop-shadow(0 0 .5vh #8fe2ff) drop-shadow(0 0 1.6vh #3fc4ff)}
+.midTick{stroke:#8fb0cc;stroke-linecap:butt}
+.midTick--major{stroke-width:3.4;stroke:#d9ecff}
+.midTick--medium{stroke-width:2;stroke:#9fc0dc}
+.midTick--minor{stroke-width:1.3;stroke:#6f8ba6}
+.midNum{fill:#c8dcee;font-family:"Roboto Condensed",sans-serif;font-weight:700;font-size:18px;text-anchor:middle;dominant-baseline:central}
+.midSpeed{position:absolute;left:0;right:0;top:42%;display:flex;flex-direction:column;align-items:center;line-height:1;pointer-events:none}
+.midSpeed b{font-family:Siekoo,"JetBrains Mono",monospace;font-weight:400;font-size:calc(var(--sp)*.31);color:#f2fbff;letter-spacing:.02em;text-shadow:0 0 1.4vh #67d4ffb3,0 0 4vh #2f8cff66}
+.midSpeed span{margin-top:calc(var(--sp)*.022);font-family:"Roboto Condensed",sans-serif;font-weight:700;font-size:calc(var(--sp)*.048);letter-spacing:.3em;color:#7fa3c4;text-transform:uppercase}
+.midFoot{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:calc(var(--sp)*.06);margin-top:calc(var(--sp)*.006);padding-top:calc(var(--sp)*.034);border-top:1px solid #ffffff12}
+.midOdo,.midFuel{display:flex;flex-direction:column;gap:calc(var(--sp)*.014);min-width:0}
+.midFoot span{font-family:"Roboto Condensed",sans-serif;font-weight:700;font-size:calc(var(--sp)*.036);letter-spacing:.22em;color:#6f8ba6}
+.midOdo b{font-family:"JetBrains Mono",monospace;font-weight:600;font-size:calc(var(--sp)*.068);color:#e6f3ff;letter-spacing:.02em;line-height:1;white-space:nowrap}
+.midOdo b i{font-style:normal;font-family:"Roboto Condensed",sans-serif;font-weight:700;font-size:.55em;color:#7fa3c4;letter-spacing:.12em;margin-left:.3em}
+.midFuel{align-items:flex-end}
+.midFuel b{font-family:"JetBrains Mono",monospace;font-weight:600;font-size:calc(var(--sp)*.06);color:#e6f3ff;line-height:1;text-shadow:0 0 1.2vh #4fd6ff59}
+.midFuelBar{width:calc(var(--sp)*.36);height:calc(var(--sp)*.015);background:#ffffff14;border-radius:99px;overflow:hidden}
+.midFuelBar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2b8cff,#6fe0ff);transition:width .15s linear}
+.midFuel.low b{color:#ff5c4d;text-shadow:0 0 1.2vh #ff4d3f66}
+.midFuel.low .midFuelBar i{background:linear-gradient(90deg,#ff4d3f,#ff9a4d)}
+
+
+/* ======================================================================== */
+/*  LPH EDITION: HUD-style speedometers + no name plates                    */
+/* ======================================================================== */
+
+/* --- GTA SA speedometer --- */
+.v-hsa.uazPanel{border-radius:0;border:1px solid #000;gap:calc(var(--sp)*.045);padding:calc(var(--sp)*.042);
+background:linear-gradient(180deg,#171717f2 0%,#0b0b0bf2 55%,#050505f5 100%);
+box-shadow:inset 0 0 0 .14vh #ffffff1f,inset 0 0 0 .3vh #000,0 calc(var(--sp)*.055) calc(var(--sp)*.11) #000000b3}
+.v-hsa .uazBolt{display:none}
+.v-hsa .uazTick{stroke:#f4f4f4}
+.v-hsa .uazTick--minor{stroke:#cfcfcf}
+.v-hsa .uazNum{font-family:Bitter,"Gilroy",serif;font-weight:600;font-size:23px;fill:#fff}
+.v-hsa .uazArcThin{stroke:#fff;stroke-opacity:.45}
+.v-hsa .uazArcSoft{stroke:#4ca83c;stroke-opacity:.4}
+.v-hsa .uazOdoDigit{font-family:Bitter,serif;font-weight:600;font-size:19px}
+.v-hsa .uazFuelNum{font-family:Bitter,serif;font-weight:600;font-size:11.5px}
+.v-hsa .uazLens{border-radius:.5vh;background:radial-gradient(circle at 34% 28%,#ffffff14 0%,#ffffff00 46%),#0c0c0c}
+
+/* --- GTA IV speedometer --- */
+.v-h4.uazPanel{border-radius:0;border:1px solid #ffffff30;gap:calc(var(--sp)*.045);padding:calc(var(--sp)*.042);
+background:linear-gradient(180deg,#161616f5 0%,#0b0b0bf5 60%,#060606f7 100%);
+box-shadow:0 calc(var(--sp)*.055) calc(var(--sp)*.11) #000000cc}
+.v-h4 .uazBolt{display:none}
+.v-h4 .uazTick{stroke:#f2f2f2}
+.v-h4 .uazTick--minor{stroke:#bdbdbd}
+.v-h4 .uazNum{font-family:"Roboto Condensed",sans-serif;font-weight:700;font-size:26px;fill:#f5f5f5}
+.v-h4 .uazArcThin{stroke:#fff;stroke-opacity:.4}
+.v-h4 .uazArcSoft{stroke:#8ab53e;stroke-opacity:.4}
+.v-h4 .uazOdoDigit{font-family:"Roboto Condensed",sans-serif;font-weight:700;font-size:21px}
+.v-h4 .uazFuelNum{font-family:"Roboto Condensed",sans-serif;font-size:13px}
+.v-h4 .uazLens{border-radius:.4vh}
+
+/* --- СССР speedometer --- */
+.v-ussr.uazPanel{border-radius:.45vh;border:.26vh solid #d8b25a;gap:calc(var(--sp)*.045);padding:calc(var(--sp)*.042);
+background:radial-gradient(120% 90% at 50% 0%,#a5261b 0%,#7c1711 46%,#4c0d09 100%);
+box-shadow:0 0 0 .12vh #2e0705,inset 0 0 0 .15vh #f0d78e4d,inset 0 0 2.8vh #1c0403a6,0 1.5vh 2.8vh #000000a6}
+.v-ussr .uazBolt{display:none}
+.v-ussr .uazTick{stroke:#f0d78e}
+.v-ussr .uazTick--minor{stroke:#d9b872}
+.v-ussr .uazNum{font-family:"Roboto Condensed",sans-serif;font-weight:700;font-size:25px;fill:#f7e8be}
+.v-ussr .uazArcThin{stroke:#f2c75c;stroke-opacity:.62}
+.v-ussr .uazArcSoft{stroke:#f2c75c;stroke-opacity:.28}
+.v-ussr .uazStar{fill:#f4c95d}
+.v-ussr .uazOdoFrame{fill:#2a0807;stroke:#d8b25a;stroke-opacity:.65}
+.v-ussr .uazOdoDigit{fill:#f7e8be}
+.v-ussr .uazOdoSep{stroke:#5a120d;stroke-opacity:.95}
+.v-ussr .uazUnit{fill:#f2c75c;fill-opacity:.85}
+.v-ussr .uazFuelCap{fill:#e8bd7a;fill-opacity:.85}
+.v-ussr .uazFuelNum{fill:#f7e8be}
+.v-ussr .uazFuelTick{stroke:#f0d78e}
+.v-ussr .uazFuelTick--minor{stroke:#d9b872}
+.v-ussr .uazFuelPct{fill:#f7e8be}
+.v-ussr .uazFuel.is-low .uazFuelPct{fill:#ff6b5a}
+.v-ussr .uazLens{box-shadow:inset 0 0 0 .14vh #d8b25a8c,inset 0 .1vh .3vh #000000b3,0 1px 0 #ffffff1a}
+
+/* --- GTA V speedometer (mid panel variant) --- */
+.uazPanelMid.v-g5{border-radius:0;border:1px solid #ffffff26;background:linear-gradient(180deg,#10171ef7 0%,#070b0ffa 100%);box-shadow:inset 0 .22vh 0 #7cc243b3,0 calc(var(--sp)*.055) calc(var(--sp)*.11) #000000b3}
+.uazPanelMid.v-g5:after{background:linear-gradient(180deg,#ffffff08,#ffffff00)}
+.v-g5 .midBrand{display:none}
+.v-g5 .midGear{margin-right:auto;background:#ffffff0d;border-radius:0;box-shadow:inset 0 0 0 1px #ffffff1f}
+.v-g5 .midGear b{font-family:"Roboto Condensed",sans-serif;font-weight:700;font-style:italic;font-size:calc(var(--sp)*.085);color:#f5f7fa;text-shadow:none}
+.v-g5 .midGear i{color:#8fa0b0}
+.v-g5 .midArcBg{stroke:#ffffff1a}
+.v-g5 .midArcFill{stroke:url(#g5ArcG);filter:drop-shadow(0 0 .9vh #7cc24380)}
+.v-g5 .midArcTip{fill:#eaffd6;filter:drop-shadow(0 0 .5vh #b5ee7c) drop-shadow(0 0 1.6vh #7cc243)}
+.v-g5 .midTick{stroke:#7f93a3}
+.v-g5 .midTick--major{stroke:#e9f0f5}
+.v-g5 .midTick--medium{stroke:#a9bccb}
+.v-g5 .midNum{fill:#c9d6e0;font-style:italic}
+.v-g5 .midSpeed b{font-family:"Roboto Condensed",sans-serif;font-weight:700;font-style:italic;font-size:calc(var(--sp)*.33);color:#f5f7fa;text-shadow:0 .14vh .4vh #000000b3}
+.v-g5 .midSpeed span{color:#8fa0b0;font-family:"Roboto Condensed",sans-serif;font-style:italic;font-weight:700}
+.v-g5 .midFoot{border-top-color:#ffffff17}
+.v-g5 .midFoot span{color:#8fa0b0}
+.v-g5 .midOdo b{color:#f5f7fa;font-family:"Roboto Condensed",sans-serif;font-weight:700;font-style:italic;font-size:calc(var(--sp)*.072)}
+.v-g5 .midOdo b i{color:#8fa0b0}
+.v-g5 .midFuel b{color:#f5f7fa;font-family:"Roboto Condensed",sans-serif;font-weight:700;font-style:italic;font-size:calc(var(--sp)*.062);text-shadow:none}
+.v-g5 .midFuelBar i{background:linear-gradient(90deg,#4f9a2a,#7cc243,#c9f09a)}
+.v-g5 .midFuel.low b{color:#ff5c4d}
+.v-g5 .midFuel.low .midFuelBar i{background:linear-gradient(90deg,#ff4d3f,#ff9a4d)}
+.v-g5 .midLamp{--lensOff:#54616f;border-radius:2px}
+
+/* --- Windows 95 speedometer --- */
+.uazW95{font-family:"MS Sans Serif",Tahoma,"Segoe UI",sans-serif;font-weight:400;color:#000;text-align:left;width:calc(var(--sp)*1.5);font-size:1.2vh}
+.uazW95 *{box-sizing:border-box}
+.w95sWin{background:#c0c0c0;padding:.3vh;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #dfdfdf,inset -2px -2px 0 #808080,inset 2px 2px 0 #fff,0 1.5vh 2.8vh #000000a8}
+.w95sWin .w95Title{display:flex;align-items:center;gap:.55vh;height:2.45vh;padding:0 .4vh 0 .5vh;background:linear-gradient(90deg,#000080 0%,#0a6fc2 60%,#1084d0 100%);color:#fff;font-weight:700;font-size:1.22vh}
+.w95sIcon{flex:none;width:1.5vh;height:1.5vh;background:linear-gradient(135deg,#ffd400 0 50%,#c0c0c0 50%);border:1px solid #000;box-shadow:inset 1px 1px 0 #ffffffb3}
+.w95sWin .w95Title b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1}
+.w95sBody{margin:0 .3vh .3vh;padding:.9vh 1vh .5vh;box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff,inset 2px 2px 0 #000,inset -2px -2px 0 #dfdfdf}
+.w95sTop{display:flex;align-items:center;gap:.8vh;margin-bottom:.7vh}
+.w95sLabel{width:8.2vh;flex:none;font-size:1.22vh}
+.w95sField{background:#fff;box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #dfdfdf,0 0 0 1px #000}
+.w95sSpeed{flex:1;display:flex;align-items:baseline;justify-content:flex-end;gap:.6vh;padding:.25vh .7vh;height:4.6vh}
+.w95sSpeed b{font-family:Tahoma,"MS Sans Serif",sans-serif;font-weight:700;font-size:3.6vh;line-height:1;color:#000080;letter-spacing:.02em}
+.w95sSpeed i{font-style:normal;font-size:1.2vh;color:#333}
+.w95sRow{display:flex;align-items:center;gap:.8vh;margin-bottom:.6vh}
+.w95sBarField{flex:1;height:1.72vh;padding:.16vh}
+.w95sBarField i{display:block;height:100%;background:repeating-linear-gradient(90deg,#000080 0 1.02vh,transparent 1.02vh 1.18vh)}
+.w95sVal{width:4.8vh;flex:none;text-align:right;font-weight:700;font-size:1.22vh}
+.w95sOdo{flex:1;padding:.28vh .6vh;font-size:1.24vh;font-weight:700;font-family:Tahoma,"MS Sans Serif",sans-serif;text-align:right;letter-spacing:.03em;height:2.1vh}
+.w95sLamps{display:flex;align-items:center;gap:.7vh;padding:.35vh 0 .2vh}
+.w95sLamp{display:flex;align-items:center;justify-content:center;width:2.5vh;height:2.3vh;background:#c0c0c0;box-shadow:inset -1px -1px 0 #000,inset 1px 1px 0 #fff,inset -2px -2px 0 #808080,inset 2px 2px 0 #dfdfdf;--lc:#0a8f2a;--lo:#9fbf9f}
+.w95sLamp--amber{--lc:#c98a00;--lo:#cbbf9a}
+.w95sLamp--red{--lc:#cc1a12;--lo:#c9a5a2}
+.w95sLamp .speedoLamp{width:62%;height:62%;flex:none;opacity:1;stroke:var(--lo);fill:none;stroke-linecap:round;stroke-linejoin:round}
+.w95sLamp .speedoLamp .solid{fill:var(--lo);stroke:none}
+.w95sLamp .speedoLamp.on,.w95sLamp .speedoLamp.on.live,.w95sLamp .speedoLamp.on.far,.w95sLamp .speedoLamp.on.warn,.w95sLamp .speedoLamp.on.alarm{stroke:var(--lc)}
+.w95sLamp .speedoLamp.on .solid{fill:var(--lc)}
+.w95sStatus{display:flex;align-items:center;gap:1vh;margin:0 .3vh;padding:.35vh .55vh;font-size:1.05vh;box-shadow:inset 1px 1px 0 #808080,inset -1px -1px 0 #fff}
+.w95sStatus span{white-space:nowrap}
+.w95sStatus span+span{margin-left:auto}
+.uazRoot:has(.uazW95) .speedoGate circle{fill:#c0c0c0;stroke:#000;stroke-width:2.4}
+.uazRoot:has(.uazW95) .speedoGate text{fill:#000;font-family:Tahoma,"MS Sans Serif",sans-serif;font-weight:700}
+.uazRoot:has(.uazW95) .speedoGatePath{stroke:#000;stroke-width:2}
+.uazRoot:has(.uazW95) .speedoGateCase{stroke:#fff;stroke-width:6}
+.uazRoot:has(.uazW95) .speedoGate .on.live circle{stroke:#000080;stroke-width:3.2}
+.uazRoot:has(.uazW95) .speedoGate .on.live text{fill:#000080}
+.uazRoot:has(.uazW95) .speedoGate .on.warn circle{stroke:#b36b00}
+.uazRoot:has(.uazW95) .speedoGate .on.warn text{fill:#b36b00}
+.uazRoot:has(.uazW95) .speedoGate .on.alarm circle{stroke:#c4160e}
+.uazRoot:has(.uazW95) .speedoGate .on.alarm text{fill:#c4160e}
+
+/* --- Минимализм speedometer --- */
+.uazMin{display:flex;flex-direction:column;align-items:flex-end;gap:.5vh;font-family:Inter,"SFProText",sans-serif;color:#f3f5f6;text-shadow:0 .16vh .6vh rgba(0,0,0,.55);width:calc(var(--sp)*1.02);padding-right:.2vh}
+.uazMin *{box-sizing:border-box}
+.minsSpeed{display:flex;align-items:baseline;gap:.55vh;line-height:1}
+.minsSpeed b{font-weight:200;font-size:calc(var(--sp)*.36);letter-spacing:-.01em;color:#fff}
+.minsSpeed span{font-size:1.15vh;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:#ffffff8c}
+.minsBar{width:100%;height:.26vh;background:#ffffff26;border-radius:.2vh;overflow:hidden}
+.minsBar i{display:block;height:100%;border-radius:.2vh;background:#f5f5f5;transition:width .15s linear}
+.minsMeta{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.35vh 1.1vh;font-size:1.05vh;font-weight:400;letter-spacing:.05em;color:#ffffff99}
+.minsLamps{display:flex;gap:.6vh;align-items:center;justify-content:flex-end;margin-top:.1vh}
+.minsLamp{display:flex;align-items:center;justify-content:center;width:1.9vh;height:1.9vh}
+.minsLamp .speedoLamp{width:100%;height:100%;flex:none;opacity:1}
+.uazRoot:has(.uazMin) .speedoGate circle{fill:#ffffff12;stroke:#ffffff66;stroke-width:2.2}
+.uazRoot:has(.uazMin) .speedoGate text{fill:#fff;font-family:Inter,sans-serif;font-weight:500}
+.uazRoot:has(.uazMin) .speedoGatePath{stroke:#ffffff4d;stroke-width:1.6}
+.uazRoot:has(.uazMin) .speedoGateCase{stroke:#0000004d;stroke-width:5}
+.uazRoot:has(.uazMin) .speedoGate .on.live circle{stroke:#f4f6f7}
+.uazRoot:has(.uazMin) .speedoGate .on.live text{fill:#fff}
+
+/* --- Лесопромхоз speedometer (2000s) --- */
+.uazLes{font-family:"Times New Roman",Times,serif;color:#1a1a1a;text-align:left}
+.uazLes *{box-sizing:border-box}
+.lesCard--sp{width:calc(var(--sp)*1.52)}
+.lesSpBody{padding:1vh 1.2vh .35vh}
+.lesSpHead{display:flex;align-items:baseline;gap:1vh;padding-bottom:.55vh}
+.lesSpHead span{font-family:"Comic Sans MS","Comic Sans",cursive;font-weight:700;font-style:italic;font-size:1.55vh;color:#1c3f94;letter-spacing:.02em}
+.lesSpHead b{margin-left:auto;font-family:"Comic Sans MS","Comic Sans",cursive;font-weight:700;font-style:italic;font-size:4.7vh;line-height:1;color:#d40000;text-shadow:.14vh .14vh 0 #fff,.28vh .3vh 0 #1c3f94;letter-spacing:-.01em}
+.lesSpHead b i{font-style:italic;font-size:.3em;margin-left:.25em;color:#1c3f94;text-shadow:.08vh .08vh 0 #fff;letter-spacing:.02em}
+.lesSpRow{display:flex;align-items:center;gap:.8vh;margin:.5vh 0}
+.lesSpRow>span{width:8.6vh;flex:none;font-family:"Comic Sans MS","Comic Sans",cursive;font-weight:700;font-size:1.3vh;color:#14285c}
+.lesSpTrack{flex:1;height:1.42vh;background:#fff;border:.14vh solid #7f9db9;box-shadow:inset .12vh .12vh 0 #b9c9dc;overflow:hidden}
+.lesSpTrack i{display:block;height:100%;background:linear-gradient(180deg,#ffe89a 0%,#e3a71f 48%,#9a670c 100%);box-shadow:inset 0 .14vh 0 #ffffff8c;transition:width .15s linear}
+.lesSpRow>b{width:5vh;flex:none;text-align:right;font-family:"Times New Roman",Times,serif;font-weight:700;font-style:italic;font-size:1.42vh}
+.lesSpRow--meta{border-top:.14vh dashed #2a5ca8;padding-top:.55vh;margin-top:.2vh}
+.lesSpRow--meta .lesSpOdo{width:auto;margin-left:auto;font-family:"Comic Sans MS","Comic Sans",cursive;font-weight:700;font-size:1.5vh;color:#1a1a1a}
+.lesSpRow--meta em{font-style:italic;font-weight:700;font-size:1.25vh;color:#0a4fb0;margin-left:.9vh;white-space:nowrap}
+.lesSpLamps{display:flex;align-items:center;gap:.7vh;padding:.45vh 0 .3vh}
+.lesSpLamp{display:flex;align-items:center;justify-content:center;width:2.3vh;height:2.3vh;background:#e8eef8;border:.14vh solid #7f9db9;--lc:#0a8f2a;--lo:#a9b6c6}
+.lesSpLamp--amber{--lc:#b37700;--lo:#c9bc9e}
+.lesSpLamp--red{--lc:#c4160e;--lo:#c9a8a5}
+.lesSpLamp .speedoLamp{width:66%;height:66%;flex:none;opacity:1;stroke:var(--lo);fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lesSpLamp .speedoLamp .solid{fill:var(--lo);stroke:none}
+.lesSpLamp .speedoLamp.on,.lesSpLamp .speedoLamp.on.live,.lesSpLamp .speedoLamp.on.far,.lesSpLamp .speedoLamp.on.warn,.lesSpLamp .speedoLamp.on.alarm{stroke:var(--lc)}
+.lesSpLamp .speedoLamp.on .solid{fill:var(--lc)}
+.uazRoot:has(.uazLes) .speedoGate circle{fill:#ffffff;stroke:#2a5ca8;stroke-width:2.2}
+.uazRoot:has(.uazLes) .speedoGate text{fill:#1c3f94;font-family:"Comic Sans MS",cursive;font-weight:700}
+.uazRoot:has(.uazLes) .speedoGatePath{stroke:#2a5ca8;stroke-width:1.8}
+.uazRoot:has(.uazLes) .speedoGateCase{stroke:#8fa8c8;stroke-width:5}
+.uazRoot:has(.uazLes) .speedoGate .on.live circle{stroke:#d40000;stroke-width:3}
+.uazRoot:has(.uazLes) .speedoGate .on.live text{fill:#d40000}
+
+/* gear gate accents for HUD-style speedometers */
+.uazRoot:has(.v-hsa) .speedoGate circle{fill:#0c0c0ce6;stroke:#ffffff8c;stroke-width:2.2}
+.uazRoot:has(.v-hsa) .speedoGate text{fill:#fff;font-family:Bitter,"Gilroy",serif;font-weight:700}
+.uazRoot:has(.v-hsa) .speedoGatePath{stroke:#ffffff66;stroke-width:2}
+.uazRoot:has(.v-hsa) .speedoGateCase{stroke:#000;stroke-width:6}
+.uazRoot:has(.v-hsa) .speedoGate .on.live circle{stroke:#6fdc5a}
+.uazRoot:has(.v-hsa) .speedoGate .on.live text{fill:#6fdc5a}
+.uazRoot:has(.v-h4) .speedoGate circle{fill:#101010e6;stroke:#ffffff73;stroke-width:2.2}
+.uazRoot:has(.v-h4) .speedoGate text{fill:#f2f2f2;font-family:"Roboto Condensed",sans-serif;font-weight:700}
+.uazRoot:has(.v-h4) .speedoGatePath{stroke:#ffffff59;stroke-width:2}
+.uazRoot:has(.v-h4) .speedoGateCase{stroke:#000;stroke-width:6}
+.uazRoot:has(.v-h4) .speedoGate .on.live circle{stroke:#a9d65a}
+.uazRoot:has(.v-h4) .speedoGate .on.live text{fill:#a9d65a}
+.uazRoot:has(.v-g5) .speedoGate circle{fill:#0b1117e6;stroke:#ffffff59;stroke-width:2.2}
+.uazRoot:has(.v-g5) .speedoGate text{fill:#ced7df;font-family:"Roboto Condensed",sans-serif;font-weight:700;font-style:italic}
+.uazRoot:has(.v-g5) .speedoGatePath{stroke:#ffffff4d;stroke-width:2}
+.uazRoot:has(.v-g5) .speedoGateCase{stroke:#000;stroke-width:6}
+.uazRoot:has(.v-g5) .speedoGate .on.live circle{stroke:#7cc243;stroke-width:2.8}
+.uazRoot:has(.v-g5) .speedoGate .on.live text{fill:#7cc243}
+.uazRoot:has(.v-ussr) .speedoGate circle{fill:#3a0a07e6;stroke:#d8b25a;stroke-width:2.2}
+.uazRoot:has(.v-ussr) .speedoGate text{fill:#f7e8be;font-family:"Roboto Condensed",sans-serif;font-weight:700}
+.uazRoot:has(.v-ussr) .speedoGatePath{stroke:#f2c75c;stroke-width:2}
+.uazRoot:has(.v-ussr) .speedoGateCase{stroke:#2a0605;stroke-width:6}
+.uazRoot:has(.v-ussr) .speedoGate .on.live circle{stroke:#f2c75c;stroke-width:2.8}
+.uazRoot:has(.v-ussr) .speedoGate .on.live text{fill:#fff3d6}

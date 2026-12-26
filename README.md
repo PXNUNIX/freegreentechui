@@ -6,7 +6,7 @@
 
 ## Скачать и установить (для друзей)
 
-1. Открой раздел **Releases** этого репозитория (справа на GitHub) и скачай последний архив **`LPH-Edition-vX.Y.Z.zip`**.
+1. Открой раздел **Releases** — [github.com/PXNUNIX/freegreentechui/releases/latest](https://github.com/PXNUNIX/freegreentechui/releases/latest) — и скачай последний архив **`LPH-Edition-vX.Y.Z.zip`**.
 2. Распакуй архив в любую папку и запусти **`install.cmd`** (игру и лаунчер предварительно закрой).
 3. Установщик спросит:
    - **игровой ник** — латиницей, как в игре (например, `Ivan_Ivanov`). Если ты раньше заходил через лаунчер, ник подставится сам — просто нажми Enter;
@@ -232,22 +232,19 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\restore.cmd   # или app
 
 # Выложить на GitHub и обновлять релизы
 
-Репозиторий уже подготовлен локально (`git init`, первый коммит в ветке `main`). Первая публикация:
+Репозиторий: [github.com/PXNUNIX/freegreentechui](https://github.com/PXNUNIX/freegreentechui), ветка `main`, remote `origin` уже прописан локально.
 
-1. Создай на GitHub пустой репозиторий (например, `lph-edition`, **Public**, без README и .gitignore).
-2. В папке проекта выполни:
+1. Отправь файлы на GitHub (при первом push Git Credential Manager откроет браузер для входа):
    ```powershell
-   git remote add origin https://github.com/<твой-ник>/lph-edition.git
    git push -u origin main
    ```
-   При первом push Git Credential Manager откроет браузер для входа в GitHub.
-3. Собери архив для друзей и залей его в **Releases**:
+2. Собери архив для друзей и залей его в **Releases**:
    ```powershell
    powershell -NoProfile -ExecutionPolicy Bypass -File .\make-release.ps1 -Version 1.0.0
    ```
    На GitHub: **Releases → Draft a new release → Choose a tag → `v1.0.0` → Create new tag → Publish release**,
    прикрепи в раздел «Attach binaries» файл `dist\LPH-Edition-v1.0.0.zip`, опиши изменения и нажми **Publish release**.
-4. Ссылка для друзей: `https://github.com/<твой-ник>/lph-edition/releases/latest` — там всегда последний архив.
+3. Ссылка для друзей: [github.com/PXNUNIX/freegreentechui/releases/latest](https://github.com/PXNUNIX/freegreentechui/releases/latest) — там всегда последний архив.
 
 Как выпускать обновление: поменяй файлы мода → `install.ps1` (проверь у себя) → `make-release.ps1 -Version 1.0.1` →
 `git add -A; git commit -m "v1.0.1: ..."; git push` → новый Release с тегом `v1.0.1` и новым zip.

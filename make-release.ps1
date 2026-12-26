@@ -57,7 +57,8 @@ LPH EDITION — кастомный HUD, спидометры и темы инт�
 Ярлык «LPH EDITION — восстановить» на рабочем столе или restore.cmd в папке мода.
 
 ПОДРОБНОСТИ И СКРИНШОТЫ
-Смотри README.md в репозитории на GitHub.
+README.md в репозитории: https://github.com/PXNUNIX/freegreentechui
+Новые версии: https://github.com/PXNUNIX/freegreentechui/releases/latest
 '@
 [IO.File]::WriteAllText((Join-Path $stage 'README.txt'), ($readme -replace "`r`n", "`n" -replace "`n", "`r`n"), (New-Object System.Text.UTF8Encoding($true)))
 

@@ -1,6 +1,6 @@
 @echo off
 title LPH EDITION restore
 chcp 65001 >nul
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0install.ps1" -Restore
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0install.ps1" %* -Restore
 echo.
 pause
